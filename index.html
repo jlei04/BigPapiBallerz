@@ -128,6 +128,7 @@
     const s = skipped[0];
     document.getElementById("notice").textContent =
       "No run " + s.date.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }) +
+            skipped.slice(1).map(x => " & " + (x.date.getMonth() === s.date.getMonth() ? x.date.getDate() : x.date.toLocaleDateString(undefined, { month: "long", day: "numeric" }))).join("") +
       (s.reason ? " (" + s.reason + ")" : "") + ".";
   }
 
